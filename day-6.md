@@ -186,7 +186,16 @@ The changes made in `dev` should now be available in `main`.
 
 **Important:** Always switch to the destination branch before running the merge command.
 
----
+
+<img width="940" height="1030" alt="image" src="https://github.com/user-attachments/assets/495d7fdf-73c1-4d90-91aa-2e14df6992f4" />
+<img width="940" height="626" alt="image" src="https://github.com/user-attachments/assets/c1004402-6a77-4e56-83e2-6259d4171169" />
+<img width="940" height="655" alt="image" src="https://github.com/user-attachments/assets/3b194601-c480-4532-8999-0f1baa1666e0" />
+<img width="940" height="902" alt="image" src="https://github.com/user-attachments/assets/b9749634-525f-4fd8-bd4a-040df0d94b43" />
+<img width="940" height="893" alt="image" src="https://github.com/user-attachments/assets/a9674ab2-ea99-4ad6-92ce-43df476984a1" />
+<img width="940" height="339" alt="image" src="https://github.com/user-attachments/assets/3371e142-4d73-493b-a526-fc419181ea3f" />
+
+
+
 
 ## 4. What is Git Merge?
 
