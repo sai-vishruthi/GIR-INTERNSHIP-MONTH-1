@@ -358,86 +358,99 @@ Add the additional public and private subnet entries with their respective CIDR 
 
 Review the subnet configurations and complete the subnet creation process.
 
-
-
+<img width="1745" height="592" alt="image" src="https://github.com/user-attachments/assets/99a4beb0-2622-4c57-b440-f201012cedf5" />
 
 ### **Step 18 – Checking the Created Subnets**
 
 Open the Subnets page and verify the newly created subnets.
+<img width="1640" height="245" alt="image" src="https://github.com/user-attachments/assets/7aa2b542-c6ab-41ae-9a81-09370448a30f" />
 
-**Screenshot 18**
 
 ### **Step 19 – Verifying Subnet Details**
 
 Check the subnet names, CIDR blocks, and Availability Zones in the subnet list.
 
-**Screenshot 19**
+<img width="1442" height="492" alt="image" src="https://github.com/user-attachments/assets/7f595814-2937-44db-bd2e-1fc96f3d0720" />
+
+
 
 ### **Step 20 – Creating the Route Table**
 
 Navigate to **Route Tables** and click **Create Route Table**.
 
-**Screenshot 20**
+<img width="1547" height="667" alt="image" src="https://github.com/user-attachments/assets/d57345b2-fafd-4111-b09b-ef81b6e8f3c2" />
+
 
 ### **Step 21 – Naming the Route Table**
 
 Enter the route table name and select the custom VPC.
 
-**Screenshot 21**
+
+<img width="1671" height="700" alt="image" src="https://github.com/user-attachments/assets/660c2682-ff3b-4f48-8e89-6c7cd946f29e" />
+
 
 ### **Step 22 – Confirming Route Table Configuration**
 
 Review the route table name and selected VPC before creating it.
 
-**Screenshot 22**
+<img width="1917" height="397" alt="image" src="https://github.com/user-attachments/assets/daf4076f-2d9d-4f2d-9da9-23afc3be6b0e" />
+
 
 ### **Step 23 – Editing Route Table Routes**
 
 Select the created route table and open the **Routes** tab.
 
-**Screenshot 23**
+<img width="1917" height="400" alt="image" src="https://github.com/user-attachments/assets/ae7cacba-6739-4c92-88ad-d211bf84cc91" />
+
 
 ### **Step 24 – Adding a New Route**
 
 Click **Edit Routes** to configure the required network traffic route.
 
-**Screenshot 24**
+<img width="1907" height="582" alt="image" src="https://github.com/user-attachments/assets/9904edca-fbcc-4258-87cb-415645ef4977" />
+
 
 ### **Step 25 – Adding the Internet Gateway Route**
 
 Add the destination `0.0.0.0/0` and select the created Internet Gateway as the target.
 
-**Screenshot 25**
+<img width="1916" height="607" alt="image" src="https://github.com/user-attachments/assets/7e6c34db-1e13-4b60-ad7d-a72d01a8d428" />
+
 
 ### **Step 26 – Saving the Internet Gateway Route**
 
 Save the route configuration to enable internet routing for the associated public subnets.
 
-**Screenshot 26**
+<img width="1917" height="450" alt="image" src="https://github.com/user-attachments/assets/dcd4318a-c706-4183-988a-1e7cbd464921" />
+
 
 ### **Step 27 – Verifying Route Entries**
 
 Open the Routes tab and verify that the default route points to the Internet Gateway.
 
-**Screenshot 27**
+<img width="1780" height="602" alt="image" src="https://github.com/user-attachments/assets/789bf38a-49b0-4a91-abb5-93b56e1205a3" />
+
 
 ### **Step 28 – Confirming Route Configuration**
 
 Check the route table to ensure that the local route and Internet Gateway route are configured correctly.
 
-**Screenshot 28**
+
+
 
 ### **Step 29 – Associating Subnets with the Route Table**
 
 Open the **Subnet Associations** tab and choose **Edit Subnet Associations**.
 
-**Screenshot 29**
+<img width="1886" height="452" alt="image" src="https://github.com/user-attachments/assets/0b34f1c0-bb76-444d-a48f-146ebba7c417" />
+
 
 ### **Step 30 – Selecting Public Subnets**
 
 Select the intended public subnets to associate them with the public route table.
 
-**Screenshot 30**
+![Uploading image.png…]()
+
 
 ### **Step 31 – Saving Subnet Associations**
 
