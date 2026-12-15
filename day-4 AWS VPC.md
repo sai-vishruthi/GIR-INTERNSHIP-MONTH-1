@@ -8,7 +8,7 @@
 **Course:** B.Tech – Computer Science and Engineering  
 **Internship Domain:** DevSecOps  
 **Organization:** GIR Technologies  
-**Date:** 7 December 2026  
+**Date:** 4 December 2026  
 **Topic:** AWS VPC and Networking Essentials  
 **Topics Covered:**
 - VPC and Networking
@@ -16,7 +16,7 @@
 - Routing and Gateways
 - Hands-on VPC Setup
 
----
+
 
 ## 1. What is a Network?
 
@@ -431,151 +431,156 @@ Open the Routes tab and verify that the default route points to the Internet Gat
 <img width="1780" height="602" alt="image" src="https://github.com/user-attachments/assets/789bf38a-49b0-4a91-abb5-93b56e1205a3" />
 
 
-### **Step 28 – Confirming Route Configuration**
-
-Check the route table to ensure that the local route and Internet Gateway route are configured correctly.
-
-
-
-
-### **Step 29 – Associating Subnets with the Route Table**
+### **Step 28 – Associating Subnets with the Route Table**
 
 Open the **Subnet Associations** tab and choose **Edit Subnet Associations**.
 
 <img width="1886" height="452" alt="image" src="https://github.com/user-attachments/assets/0b34f1c0-bb76-444d-a48f-146ebba7c417" />
 
 
-### **Step 30 – Selecting Public Subnets**
+### **Step 29 – Selecting Public Subnets**
 
 Select the intended public subnets to associate them with the public route table.
 
-![Uploading image.png…]()
+<img width="940" height="192" alt="image" src="https://github.com/user-attachments/assets/71f4b5c3-a828-4cfd-a37c-188731b41e3f" />
 
 
-### **Step 31 – Saving Subnet Associations**
+### **Step 30 – Saving Subnet Associations**
 
 Save the subnet associations and verify that the public subnets are successfully associated.
+<img width="940" height="322" alt="image" src="https://github.com/user-attachments/assets/5c67d94c-bbbe-4f29-8f53-e38c5135f9cd" />
 
-**Screenshot 31**
 
-### **Step 32 – Opening the EC2 Service**
+
+### **Step 31 – Opening the EC2 Service**
 
 Navigate to the **EC2** service from the AWS Management Console.
 
-**Screenshot 32**
+<img width="940" height="214" alt="image" src="https://github.com/user-attachments/assets/7435e920-1e8c-40b0-952c-b30dbc015fe5" />
 
-### **Step 33 – Viewing the EC2 Dashboard**
+
+### **Step 32 – Viewing the EC2 Dashboard**
 
 Open the EC2 dashboard to access the instance management options.
 
-**Screenshot 33**
+<img width="940" height="222" alt="image" src="https://github.com/user-attachments/assets/c44885f7-0463-4bc6-b099-2cff39955079" />
 
-### **Step 34 – Starting the EC2 Launch Wizard**
+
+### **Step 33 – Starting the EC2 Launch Wizard**
 
 Click **Launch Instance** to begin creating a new EC2 instance.
 
-**Screenshot 34**
+<img width="940" height="326" alt="image" src="https://github.com/user-attachments/assets/7a8dbc2f-fc5d-4a67-b95b-6b449beda609" />
 
-### **Step 35 – Entering the Instance Name**
+
+### **Step 34 – Entering the Instance Name**
 
 Enter the required name for the EC2 instance.
 
-**Screenshot 35**
+<img width="940" height="288" alt="image" src="https://github.com/user-attachments/assets/2548f06b-fec6-46f9-9b20-7edfd96d645a" />
 
-### **Step 36 – Choosing the Ubuntu AMI**
+
+### **Step 35 – Choosing the Ubuntu AMI**
 
 Select the Ubuntu Server Amazon Machine Image (AMI) from the available machine images.
 
-**Screenshot 36**
+<img width="940" height="257" alt="image" src="https://github.com/user-attachments/assets/ff9519d2-9890-4ac5-b2b7-247e96b34854" />
 
-### **Step 37 – Confirming the Ubuntu AMI**
+
+### **Step 36 – Confirming the Ubuntu AMI**
 
 Verify that the required Ubuntu AMI is selected.
+<img width="940" height="308" alt="image" src="https://github.com/user-attachments/assets/0c687bac-80f6-4746-98ab-830ed7f393af" />
 
-**Screenshot 37**
 
-### **Step 38 – Selecting the Instance Type and Key Pair**
+### **Step 37 – Selecting the Instance Type and Key Pair**
 
 Choose the required EC2 instance type and select or create a key pair.
 
-**Screenshot 38**
+<img width="940" height="412" alt="image" src="https://github.com/user-attachments/assets/6ba28ef5-6ae3-4a1c-86d9-ff386dbc0dfd" />
 
-### **Step 39 – Confirming Instance and Key Pair Details**
+
+### **Step 38 – Confirming Instance and Key Pair Details**
 
 Review the selected instance type and key pair configuration.
 
-**Screenshot 39**
+<img width="940" height="182" alt="image" src="https://github.com/user-attachments/assets/1e624425-e967-4928-86b6-b649f5d2a79b" />
 
-### **Step 40 – Configuring EC2 Network Settings**
+
+### **Step 39 – Configuring EC2 Network Settings**
 
 Open the Network Settings section and select the custom VPC.
 
-**Screenshot 40**
+<img width="940" height="128" alt="image" src="https://github.com/user-attachments/assets/15c2edab-f7ee-4713-b022-53d58bcce8d3" />
 
-### **Step 41 – Selecting the Public Subnet**
+
+### **Step 40 – Selecting the Public Subnet**
 
 Choose the required public subnet for launching the EC2 instance.
 
-**Screenshot 41**
+<img width="940" height="360" alt="image" src="https://github.com/user-attachments/assets/28337bfd-55f5-4c7d-a84f-47c8ff745419" />
 
-### **Step 42 – Confirming the Public Subnet**
+
+### **Step 41 – Confirming the Public Subnet**
 
 Verify that the correct public subnet is selected under Network Settings.
+<img width="940" height="230" alt="image" src="https://github.com/user-attachments/assets/72afe06c-24c7-476a-995b-9d16a124380f" />
 
-**Screenshot 42**
+<img width="940" height="242" alt="image" src="https://github.com/user-attachments/assets/f818dd9b-909e-4bb1-b898-7e531a646df7" />
 
-### **Step 43 – Enabling a Public IP Address**
+
+### **Step 42 – Enabling a Public IP Address**
 
 Enable the **Auto-assign Public IP** option to assign a public IP address to the EC2 instance.
 
-**Screenshot 43**
+<img width="940" height="474" alt="image" src="https://github.com/user-attachments/assets/1515683c-4fa3-4ecb-b803-773374f55b32" />
 
-### **Step 44 – Reviewing Public IP Configuration**
+
+### **Step 43 – Reviewing Public IP Configuration**
 
 Verify that the public IP assignment option is enabled.
 
-**Screenshot 44**
+<img width="940" height="482" alt="image" src="https://github.com/user-attachments/assets/2b4e8920-2555-4e0b-b900-88567c5eee96" />
 
-### **Step 45 – Reviewing Storage and Launch Settings**
+
+### **Step 44 – Reviewing Storage and Launch Settings**
 
 Review the storage configuration and other instance settings before launching.
 
-**Screenshot 45**
+<img width="940" height="182" alt="image" src="https://github.com/user-attachments/assets/5cfbfa4c-9adb-4ba4-b49d-842177d90428" />
 
-### **Step 46 – Launching the EC2 Instance**
+
+### **Step 45 – Launching the EC2 Instance**
 
 Click **Launch Instance** to start creating the virtual machine.
 
-**Screenshot 46**
+<img width="940" height="296" alt="image" src="https://github.com/user-attachments/assets/d8207243-eb1c-47fb-a8df-10168159fad6" />
 
-### **Step 47 – Confirming Instance Launch**
+
+### **Step 46 – Confirming Instance Launch**
 
 Verify the successful instance launch notification in the AWS Console.
 
-**Screenshot 47**
+<img width="940" height="138" alt="image" src="https://github.com/user-attachments/assets/85520168-0f6c-4109-8f79-1c717d06a2b5" />
 
-### **Step 48 – Checking the EC2 Instance**
+
+### **Step 47 – Checking the EC2 Instance**
 
 Open the EC2 instance list and verify that the newly launched instance is available.
 
-**Screenshot 48**
+<img width="940" height="234" alt="image" src="https://github.com/user-attachments/assets/7cbd20f8-f6d0-441a-9bcb-851e32c6f901" />
 
-### **Step 49 – Opening EC2 Connection Details**
+
+### **Step 48 – Opening EC2 Connection Details**
 
 Select the running instance and open the **Connect** page to view the available connection methods and SSH instructions.
 
-**Screenshot 49**
+<img width="940" height="307" alt="image" src="https://github.com/user-attachments/assets/2614d4d5-3a72-48e4-959f-a6e8ef75d44b" />
 
-### **Step 50 – Connecting to the EC2 Instance**
 
-Review the SSH connection instructions provided by the EC2 Console and connect to the Ubuntu instance using the selected private key.
-
-**Screenshots:**
-
-- Screenshot 50 – 8 December 2026, 11:16 AM
-- Screenshot 51 – 8 December 2026, 11:21 AM
-
-### **Step 51 – Stopping the EC2 Instance**
+### **Step 49 – Stopping the EC2 Instance**
 
 Navigate to the EC2 Instances page, select the instance, choose **Instance State**, and click **Stop Instance**. Verify that the instance enters the stopped state.
+<img width="1600" height="377" alt="image" src="https://github.com/user-attachments/assets/9ba21ee9-023e-4761-87f3-fa3de214cef4" />
+
 
