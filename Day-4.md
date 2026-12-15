@@ -1,10 +1,10 @@
-# **Day 4 – Git Fundamentals: Four Stages and Version Control**
+# **Day 5 – Git Fundamentals: Four Stages and Version Control**
 
 **Name:** Gurram Sai Vishruthi\
 **Student ID:** STU-00038\
 **Internship:** DevSecOps\
 **Organization:** GIR Technologies\
-**Date:** 4 December 2026\
+**Date:** 5 December 2026\
 **Topic:** Git Basics
 
 ## **Overview**
