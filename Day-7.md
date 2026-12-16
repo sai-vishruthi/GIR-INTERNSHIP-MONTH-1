@@ -192,3 +192,385 @@ After pushing the branch, open GitHub and create a pull request from `feature-up
 **Note:** A GitHub Pull Request and the `git pull` command are different concepts.
 
 ## 9. Practical Implementation – git-demo
+
+
+The practical session was performed using a Git repository named `git-demo`. Different Git commands were used to create branches, commit changes, merge branches, and resolve merge conflicts.
+
+### Step 1 – Check Repository Status and Branches
+
+First, open the Git Bash terminal and navigate to the project directory.
+
+```bash
+cd ~/OneDrive/Desktop/git-demo
+```
+
+Check the repository status, current branch, remote details, and commit history.
+
+```bash
+git status
+git branch
+git remote -v
+git log --oneline
+```
+
+Switch to the `main` branch:
+
+```bash
+git switch main
+```
+
+### Step 2 – Merge dev into main
+
+Check the latest commit history:
+
+```bash
+git log --oneline
+```
+
+Merge the `dev` branch into `main`:
+
+```bash
+git merge dev
+```
+
+If Git displays `Already up to date`, it means the `main` branch already contains all the changes from `dev`.
+
+### Step 3 – Create a Feature Branch
+
+Create a new branch named `feature`:
+
+```bash
+git branch feature
+git switch feature
+```
+
+Create the first feature file:
+
+```bash
+echo "Feature File branch 1" > feat1.txt
+git status
+git add feat1.txt
+git commit -m "Create feat1 file"
+```
+
+Create the second feature file:
+
+```bash
+echo "Feature File 2" > feat2.txt
+ls
+git status
+git add feat2.txt
+git commit -m "Create feat2 file"
+```
+
+Check the commit history:
+
+```bash
+git log --oneline
+```
+
+### Step 4 – Add Changes to the main Branch
+
+Switch back to the `main` branch:
+
+```bash
+git switch main
+```
+
+List the project files:
+
+```bash
+ls
+```
+
+Create a sample file if it does not already exist:
+
+```bash
+echo "This is a sample file" > file.txt
+echo "This is Line 2" >> file.txt
+```
+
+Display the file contents:
+
+```bash
+cat file.txt
+```
+
+Add another line:
+
+```bash
+echo "This is Latest change" >> file.txt
+cat file.txt
+```
+
+Check the repository status:
+
+```bash
+git status
+```
+
+Stage and commit the changes:
+
+```bash
+git add file.txt
+git commit -m "Add new line to file"
+```
+
+### Step 5 – Perform ORT Merge
+
+Check the available branches:
+
+```bash
+git branch
+git log --oneline
+```
+
+Merge the `feature` branch into `main`:
+
+```bash
+git merge feature
+```
+
+**Expected Output:**
+
+```text
+Merge made by the 'ort' strategy.
+feat1.txt | 1 +
+feat2.txt | 1 +
+2 files changed, 2 insertions(+)
+```
+
+The ORT strategy combines the changes from the feature branch into the main branch.
+
+### Step 6 – Verify Merge History
+
+Display the commit history:
+
+```bash
+git log --oneline
+```
+
+Check all local and remote-tracking branches:
+
+```bash
+git branch -a
+```
+
+Delete the feature branch after successful merging:
+
+```bash
+git branch -d feature
+```
+
+Verify the branches again:
+
+```bash
+git branch -a
+```
+
+The feature branch is deleted locally, but its merged changes remain in `main`.
+
+### Step 7 – Push Changes to GitHub
+
+Push the updated `main` branch to the remote repository:
+
+```bash
+git push -u origin main
+```
+
+This uploads the local commits to the GitHub repository and sets the upstream tracking branch.
+
+### Step 8 – Create branch-A and branch-B
+
+Create two branches from the `main` branch:
+
+```bash
+git switch main
+git branch branch-A
+git branch branch-B
+```
+
+Switch to the first branch:
+
+```bash
+git switch branch-A
+```
+
+Check the project files:
+
+```bash
+ls
+git status
+```
+
+Both branches start from the same base commit, allowing separate changes to be made for conflict demonstration.
+
+### Step 9 – Make Changes in branch-A
+
+Create or update a shared file named `greetings.txt`:
+
+```bash
+echo "Hello from branch A" > greetings.txt
+```
+
+Check the changes:
+
+```bash
+git status
+cat greetings.txt
+```
+
+Stage and commit the file:
+
+```bash
+git add greetings.txt
+git commit -m "Update greeting from branch A"
+```
+
+### Step 10 – Make Changes in branch-B
+
+Switch to the second branch:
+
+```bash
+git switch branch-B
+```
+
+Make a different change to the same file:
+
+```bash
+echo "Hello from branch B" > greetings.txt
+```
+
+Stage and commit the changes:
+
+```bash
+git status
+git add greetings.txt
+git commit -m "Update greeting from branch B"
+```
+
+Both branches now contain different versions of the same file.
+
+### Step 11 – Create a Merge Conflict
+
+Try merging `branch-A` into `branch-B`:
+
+```bash
+git merge branch-A
+```
+
+Since both branches modified the same line differently, Git may report a merge conflict.
+
+Check the repository status:
+
+```bash
+git status
+```
+
+Git identifies the file that needs conflict resolution.
+
+### Step 12 – Resolve the Merge Conflict
+
+Open `greetings.txt` in VS Code or another text editor.
+
+The conflicting content may look like this:
+
+```text
+<<<<<<< HEAD
+Hello from branch B
+=======
+Hello from branch A
+>>>>>>> branch-A
+```
+
+Review both versions and decide the final content.
+
+For example, update the file to:
+
+```text
+Hello from branch A and branch B
+```
+
+Save the file after removing all conflict markers.
+
+Stage the resolved file:
+
+```bash
+git add greetings.txt
+```
+
+Check the status:
+
+```bash
+git status
+```
+
+Complete the merge:
+
+```bash
+git commit -m "Resolve merge conflict between branch A and B"
+```
+
+### Step 13 – Verify the Final Commit History
+
+Display the commit history:
+
+```bash
+git log --oneline --graph --decorate --all
+```
+
+Check all branches:
+
+```bash
+git branch -a
+```
+
+Check the final repository status:
+
+```bash
+git status
+```
+
+This confirms the merge history and the completion of the conflict-resolution process.
+
+### Step 14 – Delete Unnecessary Local Branches
+
+After completing the practical exercise, switch to `main`:
+
+```bash
+git switch main
+```
+
+Delete the temporary branches if they are no longer required:
+
+```bash
+git branch -d branch-A
+git branch -d branch-B
+```
+
+Check the remaining branches:
+
+```bash
+git branch -a
+```
+
+**Note:** Delete branches only after confirming that their required changes have been merged and you no longer need them.
+
+## 10. Key Learnings
+
+- Learned how to check repository status and branch information.
+- Practiced creating and switching between feature branches.
+- Understood how to commit changes in different branches.
+- Learned how to merge feature branches into the main branch.
+- Understood the ORT merge strategy.
+- Practiced pushing local changes to GitHub.
+- Learned how to create separate branches for collaboration.
+- Understood how merge conflicts occur when different branches modify the same lines.
+- Practiced resolving conflicts and completing merge commits.
+- Learned how to verify commit history and delete unnecessary branches.
+
+## 11. Conclusion
+
+This practical session provided hands-on experience with Git collaboration and branch management. It helped in understanding how developers work with local and remote repositories, create feature branches, commit changes, and merge different branches.
+
+The exercises also demonstrated how merge conflicts occur and how to resolve them manually. These Git concepts are essential for collaborative software development and DevSecOps workflows.
