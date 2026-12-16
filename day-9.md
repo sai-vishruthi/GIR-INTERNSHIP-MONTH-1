@@ -1,1 +1,496 @@
 
+# Day 9 – Apache Maven
+
+**Name:** Gurram Sai Vishruthi  
+**Student ID:** STU-00038  
+**Internship:** DevSecOps  
+**Organization:** GIR Technologies  
+**Date:** 11 December 2026  
+**Topic:** Apache Maven – Phases, Lifecycle and Packaging
+
+
+
+## 1. Introduction to Apache Maven
+
+Apache Maven is a build automation and project management tool mainly used for Java applications.
+
+It helps developers to:
+- Compile Java source code.
+- Manage project dependencies.
+- Run automated tests.
+- Package applications into JAR or WAR files.
+- Manage the complete project build process.
+
+Maven uses a configuration file called `pom.xml` (Project Object Model) to manage project information, dependencies, and build settings.
+
+**In simple words:** Maven automates the process of building and managing Java projects.
+
+## 2. Why Do We Use Maven?
+
+Maven is used to simplify Java project development.
+
+**Main advantages:**
+
+1. **Dependency Management:** Automatically downloads and manages required libraries.
+2. **Build Automation:** Compiles code, runs tests, and packages applications.
+3. **Standard Project Structure:** Follows a common folder structure for all Maven projects.
+4. **Version Management:** Allows developers to specify library versions.
+5. **Time Saving:** Reduces manual work during project development.
+6. **Project Distribution:** Creates JAR or WAR files that can be shared with others.
+
+Without Maven, developers may need to download library files manually and configure them individually.
+
+## 3. What Is a Software Build?
+
+A software build is the process of converting source code into an executable or distributable application.
+
+**Main steps involved in a build:**
+
+- Checking the project configuration.
+- Compiling Java source files into `.class` files.
+- Running automated tests.
+- Packaging the application into a JAR or WAR file.
+- Installing or distributing the generated package.
+
+Maven performs these tasks automatically in a predefined order.
+
+## 4. Maven Project Structure
+
+Maven follows a standard directory structure.
+
+**Example:**
+
+```text
+my-app/
+│
+├── pom.xml
+│
+└── src/
+    ├── main/
+    │   ├── java/
+    │   └── resources/
+    │
+    └── test/
+        ├── java/
+        └── resources/
+```
+
+**Explanation of files and folders:**
+
+| File / Folder | Description |
+|---|---|
+| pom.xml | Contains project configuration and dependencies. |
+| src/main/java | Contains application source code. |
+| src/main/resources | Contains application resources and configuration files. |
+| src/test/java | Contains test source code. |
+| src/test/resources | Contains resources required for testing. |
+| target/ | Stores generated build files and output. |
+
+The `target/` directory is automatically created when Maven builds the project.
+
+## 5. Understanding pom.xml
+
+`pom.xml` stands for Project Object Model. It is the main configuration file of a Maven project.
+
+It contains project details, dependencies, plugins, and build configurations.
+
+**Example pom.xml:**
+
+```xml
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.example</groupId>
+    <artifactId>my-app</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <dependencies>
+    </dependencies>
+
+</project>
+```
+
+**Important elements:**
+
+| Element | Description |
+|---|---|
+| modelVersion | Specifies the POM model version. |
+| groupId | Identifies the organization or project group. |
+| artifactId | Specifies the project name. |
+| version | Defines the project version. |
+| packaging | Specifies the output format, such as JAR or WAR. |
+| dependencies | Contains external libraries required by the project. |
+
+## 6. What Are Dependencies?
+
+Dependencies are external libraries or modules required by a Java project.
+
+Maven automatically downloads the required libraries based on the dependency details provided in `pom.xml`.
+
+**Example – Adding JUnit dependency:**
+
+```xml
+<dependencies>
+    <dependency>
+        <groupId>junit</groupId>
+        <artifactId>junit</artifactId>
+        <version>4.13.2</version>
+        <scope>test</scope>
+    </dependency>
+</dependencies>
+```
+
+**Common dependency scopes:**
+
+| Scope | Description |
+|---|---|
+| compile | Available during compilation and runtime. |
+| provided | Required during compilation but supplied by the runtime environment. |
+| runtime | Required during runtime but not compilation. |
+| test | Used only for testing. |
+
+**Transitive Dependencies:** These are additional libraries required by the dependencies directly added to a project. Maven automatically resolves them.
+
+## 7. What Are Maven Artifacts?
+
+An artifact is a file generated by Maven during the build process or stored in a Maven repository.
+
+Examples:
+- JAR files
+- WAR files
+- Other packaged project outputs
+
+Maven identifies artifacts using the following details:
+
+- groupId
+- artifactId
+- version
+- packaging
+
+**Example:**
+
+```xml
+<groupId>com.example</groupId>
+<artifactId>my-app</artifactId>
+<version>1.0.0</version>
+<packaging>jar</packaging>
+```
+
+Generated artifact:
+
+```text
+my-app-1.0.0.jar
+```
+
+Artifacts can be stored in repositories and shared with other developers.
+
+## 8. Maven Local Repository
+
+The Maven local repository is a directory on the computer where Maven stores downloaded dependencies, plugins, and locally installed project artifacts.
+
+**Default location:**
+
+Windows:
+```text
+C:\Users\Username\.m2\repository
+```
+
+Linux / macOS:
+```text
+~/.m2/repository
+```
+
+**Important points:**
+
+- Stores downloaded Java libraries.
+- Stores Maven plugins.
+- Avoids downloading the same dependencies repeatedly.
+- Stores artifacts installed using `mvn install`.
+
+To display Maven's effective settings, use:
+
+```bash
+mvn help:effective-settings
+```
+
+The local repository is different from the Git repository. Maven stores dependencies, whereas Git stores and tracks project source code.
+
+## 9. Maven Build Lifecycle
+
+A Maven lifecycle defines the sequence of steps required to build and distribute a project.
+
+Maven has three main built-in lifecycles:
+
+1. **Default Lifecycle:** Handles compilation, testing, packaging, installation, and deployment.
+2. **Clean Lifecycle:** Removes previously generated build files.
+3. **Site Lifecycle:** Generates project documentation and reports.
+
+### Seven Important Maven Build Phases
+
+| Phase | Description |
+|---|---|
+| validate | Checks whether the project is correctly configured. |
+| compile | Compiles the application source code. |
+| test | Compiles and runs unit tests. |
+| package | Packages the application into a JAR or WAR file. |
+| verify | Performs additional checks to verify the package. |
+| install | Stores the generated artifact in the local repository. |
+| deploy | Publishes the artifact to a remote repository. |
+
+**Important:** Maven executes all the previous phases when a later phase is requested.
+
+For example:
+
+```bash
+mvn package
+```
+
+This command executes the required earlier phases, including validation, compilation, and testing, before creating the package.
+
+### Commonly Used Maven Commands
+
+| Command | Purpose |
+|---|---|
+| `mvn clean` | Removes previously generated build files. |
+| `mvn compile` | Compiles Java source code. |
+| `mvn test` | Runs automated tests. |
+| `mvn package` | Creates a JAR or WAR package. |
+| `mvn verify` | Performs verification checks. |
+| `mvn install` | Installs the artifact into the local repository. |
+| `mvn deploy` | Publishes the artifact to a remote repository. |
+| `mvn clean package` | Cleans old files and creates a fresh package. |
+| `mvn -version` | Displays Maven version information. |
+
+**Note:** `clean` belongs to the Clean Lifecycle, while the other listed build phases belong to the Default Lifecycle.
+
+## 10. Practical Implementation
+
+The following steps demonstrate how to create and build a Java project using Apache Maven.
+
+### Step 0 – Launch an EC2 Instance and Connect
+
+- Launch an Amazon EC2 instance.
+- Connect to the instance using SSH.
+- Open the terminal to execute the required commands.
+
+### Step 1 – Check Java and Maven Installation
+
+Execute the following commands:
+
+```bash
+java -version
+mvn -version
+```
+
+**Explanation:**
+- `java -version` checks the installed Java version.
+- `mvn -version` checks the installed Maven version.
+- Confirms that Java and Maven are available in the terminal.
+
+### Step 2 – Create or Open a Maven Project
+
+Create a new Maven project or open an existing Maven project.
+
+Ensure that the project contains:
+- `pom.xml`
+- `src/main/java`
+- `src/main/resources`
+- `src/test/java`
+
+**Explanation:** Maven follows a standard project structure and uses `pom.xml` to identify and configure the project.
+
+### Step 3 – Configure pom.xml
+
+Open the `pom.xml` file and provide the following project details:
+
+- `groupId`
+- `artifactId`
+- `version`
+- `packaging`
+
+**Explanation:** These details identify the project and determine the name and format of the generated artifact.
+
+### Step 4 – Add Dependencies
+
+Add the required external libraries inside the `<dependencies>` section of `pom.xml`.
+
+**Explanation:** Maven reads the dependency information and downloads the required libraries into the local repository.
+
+### Step 5 – Validate the Project
+
+Execute:
+
+```bash
+mvn validate
+```
+
+**Explanation:** Checks whether the project is properly configured and ready for the build process.
+
+### Step 6 – Compile the Project
+
+Execute:
+
+```bash
+mvn compile
+```
+
+**Explanation:** Compiles the Java source files into `.class` files. The compiled files are generally stored inside `target/classes`.
+
+### Step 7 – Run Tests
+
+Execute:
+
+```bash
+mvn test
+```
+
+**Explanation:** Compiles the test source files and executes the configured unit tests to check the application functionality.
+
+Test reports are generally stored in:
+
+```text
+target/surefire-reports
+```
+
+### Step 8 – Package the Application
+
+Execute:
+
+```bash
+mvn package
+```
+
+**Explanation:** Packages the compiled application and resources into the specified format, such as a JAR file.
+
+The generated JAR file is stored inside the `target/` directory.
+
+### Step 9 – Verify the Build
+
+Execute:
+
+```bash
+mvn verify
+```
+
+**Explanation:** Executes the build lifecycle up to the verification phase and performs the configured checks.
+
+### Step 10 – Install the Artifact
+
+Execute:
+
+```bash
+mvn install
+```
+
+**Explanation:** Installs the generated artifact into the local Maven repository so that other projects on the same computer can use it as a dependency.
+
+### Step 11 – Clean the Project
+
+Execute:
+
+```bash
+mvn clean
+```
+
+**Explanation:** Removes previously generated build output, normally the `target/` directory. It does not delete the source code or `pom.xml`.
+
+### Step 12 – Check the Generated JAR File
+
+For Linux:
+
+```bash
+ls target
+```
+
+For Windows:
+
+```cmd
+dir target
+```
+
+**Explanation:** Displays the contents of the target directory and helps confirm whether the JAR file was successfully generated.
+
+**Note:** Run `mvn package` again before checking the JAR if you have already executed `mvn clean`.
+
+## 11. What Is a JAR File?
+
+JAR stands for Java Archive.
+
+It is a package format used to combine Java class files, resources, and metadata into a single archive file.
+
+**Important points:**
+
+- Stores compiled Java classes.
+- Contains application resources.
+- Makes Java applications easier to distribute.
+- Can be generated using Maven.
+- Usually stored inside the `target/` directory.
+
+Command to generate a JAR file:
+
+```bash
+mvn package
+```
+
+**Note:** A JAR file can be executed using `java -jar` only when it is configured with the required main-class information and its runtime dependencies are available.
+
+## 12. Difference Between Maven and Git
+
+Maven and Git are both important tools used in software development, but they perform different tasks.
+
+| Maven | Git |
+|---|---|
+| Build automation tool. | Version control system. |
+| Manages project dependencies. | Tracks source-code changes. |
+| Compiles Java applications. | Manages different versions of code. |
+| Runs tests and packages applications. | Supports collaboration through repositories. |
+| Generates JAR and WAR files. | Allows developers to commit and push code to GitHub. |
+
+**Example `.gitignore` file:**
+
+```gitignore
+target/
+*.class
+```
+
+Generated build files and local Maven repository files are generally not committed to GitHub.
+
+## 13. Key Learnings
+
+- Understood the purpose of Apache Maven in Java development.
+- Learned the standard Maven project directory structure.
+- Understood the role of the `pom.xml` configuration file.
+- Learned how to manage project dependencies.
+- Understood Maven artifacts and the local repository.
+- Explored the three main Maven lifecycles.
+- Learned the seven important Maven build phases.
+- Practiced Maven commands for compiling, testing, and packaging projects.
+- Understood how to generate and locate JAR files.
+- Learned the difference between Maven and Git.
+
+## 14. Commands Practiced
+
+| Command | Description |
+|---|---|
+| `java -version` | Checks Java installation. |
+| `mvn -version` | Checks Maven installation. |
+| `mvn validate` | Validates the project. |
+| `mvn compile` | Compiles source code. |
+| `mvn test` | Executes unit tests. |
+| `mvn package` | Generates the application package. |
+| `mvn verify` | Verifies the build. |
+| `mvn install` | Installs the artifact locally. |
+| `mvn deploy` | Publishes the artifact remotely. |
+| `mvn clean` | Removes generated build files. |
+| `mvn clean package` | Cleans and packages the project. |
+
+---
+
+**Conclusion**
+
+Apache Maven simplifies Java project development by automating dependency management, compilation, testing, and packaging. Understanding Maven commands, build lifecycles, dependencies, and JAR files helps developers manage Java applications efficiently.
