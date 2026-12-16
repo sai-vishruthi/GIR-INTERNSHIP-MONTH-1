@@ -554,4 +554,4 @@ Furthermore, I understood the importance of application ports, security-group in
 
 ---
 
-**Day 8 Completed – Spring Boot Application Deployment on AWS EC2**
+
