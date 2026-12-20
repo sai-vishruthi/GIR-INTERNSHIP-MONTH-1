@@ -202,6 +202,18 @@ IAM is commonly used in:
 ### Step-5 Review the user created successfully
 <img width="940" height="384" alt="image" src="https://github.com/user-attachments/assets/70c3b1d8-f995-4486-86e2-29da83fdac1c" />
 
+- Click **Add permissions** and attach the required AWS managed policy.
+- Navigate to **User groups** and create a new group.
+- Assign the required permissions to the group.
+- Add the created IAM user to the group.
+- Navigate to **Roles** and click **Create role**.
+- Select AWS service and choose EC2 as the use case.
+- Attach the required permissions policy and create the role.
+- Open the IAM user's **Security credentials** tab.
+- Configure Multi-Factor Authentication (MFA).
+- Open the IAM user sign-in URL and log in using the IAM user credentials.
+- Verify the assigned permissions and access to AWS services.
+- Confirm that the IAM user can perform only the permitted actions.
 
 ## 13. Learning Outcomes
 
